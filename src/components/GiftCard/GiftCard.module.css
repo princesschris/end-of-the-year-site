@@ -1,0 +1,60 @@
+.card {
+  position: relative;
+  width: min(300px, 70vw);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #fbf6ea, #f5efe3 60%, #e9dfc8);
+  box-shadow:
+    0 40px 80px -20px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(214, 180, 119, 0.35),
+    0 0 90px rgba(214, 180, 119, 0.14);
+  animation: bob 7s ease-in-out infinite;
+}
+
+.ribbonV, .ribbonH { position: absolute; }
+.ribbonV {
+  top: 0; bottom: 0; left: 50%; width: 15%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #7a2a2e, #8e3438 50%, #7a2a2e);
+}
+.ribbonH {
+  left: 0; right: 0; top: 46%; height: 11%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #7a2a2e, #8e3438 50%, #7a2a2e);
+}
+
+.seal {
+  position: absolute;
+  left: 50%; top: 46%;
+  width: 64px; height: 64px;
+  transform: translate(-50%, -50%);
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #10291f;
+  background: radial-gradient(circle at 35% 30%, #ecd29b, #d6b477 55%, #b8924f);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.tag {
+  position: absolute;
+  right: 14px; bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: #10291f;
+  background: #f5efe3;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+  transform: rotate(-3deg);
+}
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}

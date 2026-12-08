@@ -1,0 +1,78 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 5rem 1.25rem 3rem;
+  position: relative;
+}
+
+.back {
+  position: absolute;
+  top: 1.5rem;
+  left: clamp(1.25rem, 5vw, 4rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: rgba(245, 239, 227, 0.7);
+  text-decoration: none;
+}
+.back:hover { color: var(--gold); }
+
+.panel {
+  width: min(100%, 26rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2.5rem 2rem 2.25rem;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(16, 41, 31, 0.78), rgba(9, 26, 22, 0.82));
+  border: 1px solid rgba(214, 180, 119, 0.28);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), 0 0 80px rgba(214, 180, 119, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.lock {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--cream);
+  background: var(--red);
+  box-shadow: 0 0 0 6px rgba(142, 52, 56, 0.22);
+}
+
+.title { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.1; }
+.lede { color: rgba(245, 239, 227, 0.72); max-width: 20rem; }
+.welcome { display: grid; gap: 0.5rem; }
+
+.form { width: 100%; display: grid; gap: 0.6rem; margin-top: 0.8rem; text-align: left; }
+.label { font-size: 0.875rem; color: rgba(245, 239, 227, 0.7); }
+
+.input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font: 600 1.15rem/1.2 var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(9, 26, 22, 0.7);
+  border: 1px solid rgba(214, 180, 119, 0.35);
+  border-radius: 12px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(214, 180, 119, 0.16); }
+.input[aria-invalid='true'] { border-color: #c4686c; }
+.input:disabled { opacity: 0.7; }
+
+.error { min-height: 1.5rem; font-size: 0.9rem; color: #e49a9d; text-align: center; }
+
+.form button { margin-top: 0.25rem; }
+
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
