@@ -26,7 +26,7 @@ async function call(fn, body, sessionToken) {
     throw new ApiError(0, 'network');
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(res.status, data.error ?? 'unknown');
+    if (!res.ok) throw new ApiError(res.status, data.error ?? data.message ?? 'unknown');
   return data;
 }
 

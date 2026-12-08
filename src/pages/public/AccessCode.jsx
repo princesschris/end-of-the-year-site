@@ -11,7 +11,10 @@ import styles from './AccessCode.module.css';
 
 function messageFor(err) {
   if (err instanceof ApiError) {
-    if (err.status === 401) return 'That code doesn\u2019t match. Check it and try again.';
+    if (err.code === 'invalid_code') return 'That code doesn\u2019t match. Check it and try again.';
+    if (err.status === 401 || err.status === 403) {
+      return `The server rejected the request (${err.code}). Check the Verify JWT setting on verify-code.`;
+    }
     if (err.status === 429) return 'Too many attempts. Wait a few minutes, then try again.';
     if (err.status === 0) return 'Couldn\u2019t reach the server. Check your connection and try again.';
   }

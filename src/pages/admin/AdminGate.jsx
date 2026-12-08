@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
-import AdminLogin from './AdminLayout.jsx';
+import AdminLogin from './AdminLogin';
 import s from './admin.module.css';
 
 export default function AdminGate({ children }) {

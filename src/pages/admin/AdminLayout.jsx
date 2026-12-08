@@ -1,47 +1,79 @@
-import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { NavLink, Outlet } from 'react-router-dom';
+import { ExternalLink, LayoutDashboard, Loader2, LogOut, PenLine, Users } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import AdminGate from './AdminGate';
+import { AdminDataProvider, useAdminData } from './AdminContext';
 import s from './admin.module.css';
 
-export default function AdminLogin() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+const links = [
+  { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/admin/recipients', label: 'Recipients', icon: Users },
+  { to: '/admin/letters', label: 'Letter editor', icon: PenLine },
+];
 
-  async function onSubmit(e) {
-    e.preventDefault();
-    setBusy(true);
-    setError('');
-    const { error: err } = await supabase.auth.signInWithPassword({ email, password });
-    if (err) setError('That email and password don\u2019t match. Check them and try again.');
-    setBusy(false);
-  }
+function Frame() {
+  const { status, refresh } = useAdminData();
 
   return (
-    <div className={`${s.scope} ${s.center}`}>
-      <form className={`${s.card} ${s.loginCard}`} onSubmit={onSubmit}>
-        <h1 className={s.pageTitle}>Sender studio</h1>
-        <p className={s.pageSub}>Sign in to manage recipients and letters.</p>
-
-        <div className={s.field}>
-          <label className={s.label} htmlFor="email">Email</label>
-          <input id="email" className={s.input} type="email" value={email} autoComplete="username"
-            onChange={(e) => setEmail(e.target.value)} required />
-        </div>
-        <div className={s.field}>
-          <label className={s.label} htmlFor="password">Password</label>
-          <input id="password" className={s.input} type="password" value={password} autoComplete="current-password"
-            onChange={(e) => setPassword(e.target.value)} required />
+    <div className={`${s.scope} ${s.shell}`}>
+      <aside className={s.side}>
+        <div className={s.brand}>
+          <span className={s.brandName}>Sender studio</span>
+          <span className={s.brandSub}>Admin workspace</span>
         </div>
 
-        <p className={s.formError} role="alert">{error}</p>
+        <nav className={s.nav} aria-label="Admin">
+          {links.map(({ to, label, icon: Icon, end }) => (
+            <NavLink key={to} to={to} end={end}
+              className={({ isActive }) => `${s.navLink} ${isActive ? s.navActive : ''}`}>
+              <Icon size={17} /> {label}
+            </NavLink>
+          ))}
+        </nav>
 
-        <button className={`${s.btn} ${s.btnPrimary}`} type="submit" disabled={busy}>
-          {busy ? <Loader2 size={16} className={s.spin} /> : null}
-          {busy ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
+        <div className={s.sideFoot}>
+          <a className={s.navLink} href="/" target="_blank" rel="noreferrer">
+            <ExternalLink size={17} /> View recipient site
+          </a>
+          <button className={s.navLink} onClick={() => supabase.auth.signOut()}>
+            <LogOut size={17} /> Sign out
+          </button>
+        </div>
+      </aside>
+
+      <main className={s.main}>
+        <div className={s.mainInner}>
+          {status === 'loading' && (
+            <p className={s.stateMsg}><Loader2 size={16} className={s.spin} /> Loading your workspace…</p>
+          )}
+          {status === 'forbidden' && (
+            <div className={s.card}>
+              <h2 className={s.cardTitle}>This account isn&rsquo;t an administrator</h2>
+              <p className={s.muted}>
+                Add this user&rsquo;s ID to the admins table in Supabase, or sign in with the admin account.
+              </p>
+            </div>
+          )}
+          {status === 'error' && (
+            <div className={s.card}>
+              <h2 className={s.cardTitle}>Couldn&rsquo;t load your workspace</h2>
+              <p className={s.muted}>Check that the admin-recipients function is deployed, then try again.</p>
+              <button className={`${s.btn} ${s.btnGhost}`} onClick={refresh}>Try again</button>
+            </div>
+          )}
+          {status === 'ready' && <Outlet />}
+        </div>
+      </main>
     </div>
+  );
+}
+
+export default function AdminShell() {
+  return (
+    <AdminGate>
+      <AdminDataProvider>
+        <Frame />
+      </AdminDataProvider>
+    </AdminGate>
   );
 }
