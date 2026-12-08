@@ -152,7 +152,7 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- layouts ---------- */
-.twoCol { display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: start; }
+.twoCol { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
 .loginCard { width: min(100%, 24rem); }
 
 /* ---------- letter editor ---------- */
