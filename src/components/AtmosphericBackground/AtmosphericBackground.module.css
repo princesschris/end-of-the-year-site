@@ -1,0 +1,14 @@
+.flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  opacity: var(--o);
+  filter: blur(var(--b));
+  animation: fall var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}

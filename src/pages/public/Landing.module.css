@@ -40,7 +40,12 @@
 }
 
 .actions { display: grid; justify-items: start; gap: 0.9rem; margin-top: 0.5rem; }
-.hint { font-size: 0.875rem; color: rgba(245, 239, 227, 0.55); }
+.hint {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: rgba(245, 239, 227, 0.7);
+}
 
 .stage { display: grid; place-items: center; padding-block: 1rem; }
 

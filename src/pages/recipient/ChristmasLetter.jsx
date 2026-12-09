@@ -1,0 +1,197 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, Heart } from 'lucide-react';
+import Falling from '../../components/Falling/Falling';
+import Burst from '../../components/Burst/Burst';
+import GoldButton from '../../components/GoldButton/GoldButton';
+import { ApiError, openLetter } from '../../lib/api';
+import { clearSession, loadSession } from '../../lib/session';
+import { parseLetter } from '../../lib/letterContent';
+import styles from './ChristmasLetter.module.css';
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function errorText(err) {
+  if (err instanceof ApiError) {
+    if (err.code === 'locked') return 'This letter isn\u2019t ready to open yet. Your dashboard shows when it unlocks.';
+    if (err.status === 0) return 'Couldn\u2019t reach the server. Check your connection, then tap the gift to try again.';
+  }
+  return 'Something went wrong opening your letter. Tap the gift to try again.';
+}
+
+function Lights() {
+  return (
+    <div className={styles.lights} aria-hidden="true">
+      {Array.from({ length: 14 }, (_, i) => (
+        <span key={i} className={styles.light} style={{ '--i': i }} />
+      ))}
+    </div>
+  );
+}
+
+const list = { hidden: {}, show: { transition: { delayChildren: 0.8, staggerChildren: 0.45 } } };
+const item = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
+};
+
+export default function ChristmasLetter() {
+  const navigate = useNavigate();
+  const reduce = useReducedMotion();
+  const session = loadSession();
+  const [stage, setStage] = useState('closed'); // closed | shaking | opening | letter
+  const [letter, setLetter] = useState(null);
+  const [error, setError] = useState('');
+
+  async function unwrap() {
+    if (stage !== 'closed') return;
+    const s = loadSession();
+    if (!s) {
+      navigate('/access', { replace: true });
+      return;
+    }
+
+    setError('');
+    setStage('shaking');
+    const request = openLetter(s.token, 'christmas');
+    request.catch(() => {}); // handled below
+
+    await wait(reduce ? 0 : 750);
+
+    let data;
+    try {
+      data = await request;
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'unauthorized') {
+        clearSession();
+        navigate('/access', { replace: true });
+        return;
+      }
+      setError(errorText(err));
+      setStage('closed');
+      return;
+    }
+
+    const parsed = parseLetter(data.content);
+    if (!parsed.message.trim()) {
+      setError('This letter hasn\u2019t been written yet. Please check back soon.');
+      setStage('closed');
+      return;
+    }
+
+    setStage('opening');
+    await wait(reduce ? 0 : 1500);
+    setLetter(parsed);
+    setStage('letter');
+  }
+
+  function wrapAgain() {
+    setLetter(null);
+    setError('');
+    setStage('closed');
+  }
+
+  const name = session?.name ?? '';
+  const paragraphs = letter ? letter.message.split(/\n{2,}/) : [];
+
+  return (
+    <main className={styles.page}>
+      <Falling />
+
+      <header className={styles.top}>
+        <Link to="/dashboard" className={styles.back}>
+          <ArrowLeft size={16} /> Back to my letters
+        </Link>
+      </header>
+
+      <div className={styles.center}>
+        <AnimatePresence mode="wait">
+          {stage !== 'letter' && (
+            <motion.div
+              key="gift"
+              className={styles.unwrap}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.35 } }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+            >
+              <p className={styles.eyebrow}>Christmas morning &middot; 2026</p>
+              <h1 className={styles.title}>A Christmas note for {name}</h1>
+
+              <div className={styles.holder}>
+                <button
+                  type="button"
+                  className={styles.box}
+                  data-stage={stage}
+                  onClick={unwrap}
+                  aria-label="Unwrap your Christmas letter"
+                >
+                  <span className={styles.peek} />
+                  <span className={styles.body} />
+                  <span className={styles.lid}>
+                    <span className={styles.bow} />
+                    <span className={styles.knot} />
+                  </span>
+                </button>
+                {stage === 'opening' && !reduce && <Burst />}
+              </div>
+
+              <p className={styles.hint}>
+                {stage === 'closed' ? 'Tap the gift to unwrap it' : 'Unwrapping…'}
+              </p>
+              <p className={styles.error} role="alert">{error}</p>
+            </motion.div>
+          )}
+
+          {stage === 'letter' && letter && (
+            <motion.div key="letter" className={styles.paperWrap}>
+              <motion.article
+                className={styles.paper}
+                initial={reduce ? false : { opacity: 0, y: 80, rotate: -3, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, rotate: reduce ? 0 : -0.5, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 70, damping: 15 }}
+              >
+                <span className={styles.stripe} />
+                <span className={`${styles.tape} ${styles.tapeL}`} />
+                <span className={`${styles.tape} ${styles.tapeR}`} />
+                <Lights />
+
+                <motion.div variants={list} initial={reduce ? false : 'hidden'} animate="show">
+                  <motion.p variants={item} className={styles.dateline}>
+                    Christmas morning &middot; 2026
+                  </motion.p>
+                  {letter.greeting && (
+                    <motion.h1 variants={item} className={styles.greeting}>{letter.greeting}</motion.h1>
+                  )}
+                  <div className={styles.text}>
+                    {paragraphs.map((para, i) => (
+                      <motion.p key={i} variants={item} className={styles.para}>{para}</motion.p>
+                    ))}
+                  </div>
+                  {letter.signature && (
+                    <motion.p variants={item} className={styles.sig}>{letter.signature}</motion.p>
+                  )}
+                </motion.div>
+
+                <span className={styles.seal} aria-hidden="true">
+                  <Heart size={22} fill="currentColor" />
+                </span>
+              </motion.article>
+
+              <motion.div
+                className={styles.actions}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: reduce ? 0 : 1.2 }}
+              >
+                <GoldButton to="/dashboard" variant="ghost">Back to my letters</GoldButton>
+                <GoldButton onClick={wrapAgain} variant="ghost">Unwrap it again</GoldButton>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </main>
+  );
+}

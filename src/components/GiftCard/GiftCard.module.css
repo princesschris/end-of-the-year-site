@@ -41,9 +41,10 @@
   right: 14px; bottom: 16px;
   padding: 6px 12px;
   border-radius: 3px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1rem;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.1;
   color: #10291f;
   background: #f5efe3;
   box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);

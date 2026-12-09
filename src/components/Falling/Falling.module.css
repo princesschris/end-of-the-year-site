@@ -1,0 +1,41 @@
+.root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: var(--o);
+  animation: drop var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.item svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: spin var(--d) linear var(--delay) infinite;
+}
+
+@keyframes drop {
+  0%   { transform: translate3d(0, -12vh, 0); }
+  25%  { transform: translate3d(var(--sway), 22vh, 0); }
+  50%  { transform: translate3d(calc(var(--sway) * -0.6), 50vh, 0); }
+  75%  { transform: translate3d(var(--sway), 80vh, 0); }
+  100% { transform: translate3d(0, 112vh, 0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { display: none; }
+}

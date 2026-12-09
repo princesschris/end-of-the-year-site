@@ -1,0 +1,25 @@
+.root {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.piece {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  background: var(--c);
+  opacity: 0;
+  animation: burst 1.6s cubic-bezier(0.16, 0.84, 0.44, 1) var(--delay) forwards;
+}
+.round { border-radius: 50%; }
+
+@keyframes burst {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.5); }
+  55%  { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--rot) * 0.6)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) + 230px)) rotate(var(--rot)) scale(0.9); }
+}

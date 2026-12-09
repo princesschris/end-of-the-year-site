@@ -5,10 +5,12 @@ import Landing from './pages/public/Landing';
 import AccessCode from './pages/public/AccessCode';
 import NotBuilt from './pages/public/NotBuilt';
 import Dashboard from './pages/recipient/Dashboard';
+import ChristmasLetter from './pages/recipient/ChristmasLetter';
 import AdminShell from './pages/admin/AdminLayout';
 import Overview from './pages/admin/Overview';
 import Recipients from './pages/admin/Recipients';
 import LetterEditor from './pages/admin/LetterEditor';
+import EndOfYearLetter from './pages/recipient/EndOfYearLetter';  
 
 function BackgroundHost() {
   const { pathname } = useLocation();
@@ -32,8 +34,22 @@ export default function App() {
             </RequireSession>
           }
         />
-        <Route path="/letters/christmas" element={<NotBuilt title="Christmas letter" />} />
-        <Route path="/letters/end-of-year" element={<NotBuilt title="End-of-year letter" />} />
+        <Route
+          path="/letters/christmas"
+          element={
+            <RequireSession>
+              <ChristmasLetter />
+            </RequireSession>
+          }
+        />
+                <Route
+          path="/letters/end-of-year"
+          element={
+            <RequireSession>
+              <EndOfYearLetter />
+            </RequireSession>
+          }
+        />
 
         <Route path="/admin" element={<AdminShell />}>
           <Route index element={<Overview />} />

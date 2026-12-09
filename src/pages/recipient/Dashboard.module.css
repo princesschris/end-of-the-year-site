@@ -1,0 +1,132 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem) 3rem;
+}
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; }
+.mark { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.02em; color: var(--gold); }
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  align-content: center;
+  gap: 2.25rem;
+  padding-block: 2rem;
+}
+
+.intro { display: grid; gap: 0.75rem; max-width: 38rem; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.title { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; text-wrap: balance; }
+.lede { color: rgba(245, 239, 227, 0.75); font-size: 1.05rem; max-width: 30rem; }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- cards ---------- */
+.card {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.75rem;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.card:hover { transform: translateY(-4px); }
+
+.christmas {
+  color: var(--cream);
+  background: linear-gradient(170deg, rgba(29, 73, 53, 0.78), rgba(9, 26, 22, 0.9));
+  border: 1px solid rgba(214, 180, 119, 0.35);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  --muted: rgba(245, 239, 227, 0.68);
+  --unit-bg: rgba(245, 239, 227, 0.07);
+  --unit-line: rgba(214, 180, 119, 0.28);
+}
+.christmas:hover { box-shadow: 0 40px 70px -28px rgba(0, 0, 0, 0.8), 0 0 60px rgba(214, 180, 119, 0.12); }
+
+.newyear {
+  color: #2a0f1c;
+  background: linear-gradient(170deg, #fbf6ea, #f1e7d0);
+  border: 1px solid rgba(214, 180, 119, 0.65);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  --muted: rgba(42, 15, 28, 0.66);
+  --unit-bg: rgba(90, 20, 40, 0.06);
+  --unit-line: rgba(90, 20, 40, 0.2);
+}
+.newyear:hover { box-shadow: 0 40px 70px -28px rgba(0, 0, 0, 0.75), 0 0 60px rgba(214, 180, 119, 0.25); }
+
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.eyebrowSmall { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badgeLocked { background: rgba(214, 180, 119, 0.18); color: inherit; border: 1px solid rgba(214, 180, 119, 0.5); }
+.badgeReady { background: #d6b477; color: #10291f; }
+.badgeOpened { background: rgba(120, 190, 140, 0.22); color: inherit; border: 1px solid rgba(120, 190, 140, 0.55); }
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #10291f;
+  background: radial-gradient(circle at 35% 30%, #ecd29b, #d6b477 55%, #b8924f);
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.year {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #5a1428;
+}
+
+.cardTitle { font-size: 1.9rem; line-height: 1.1; }
+.when { color: var(--muted); }
+.when strong { color: inherit; font-weight: 600; }
+.tz { font-size: 0.85rem; }
+.action { display: flex; }
+
+/* ---------- countdown ---------- */
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.25rem; }
+.unit {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.7rem 0.25rem;
+  border-radius: 12px;
+  background: var(--unit-bg);
+  border: 1px solid var(--unit-line);
+}
+.num { font-family: var(--font-display); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.unitLabel { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.unlocking { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+
+/* ---------- states ---------- */
+.state { display: grid; gap: 1rem; justify-items: start; color: rgba(245, 239, 227, 0.75); }
+.foot { font-size: 0.85rem; color: rgba(245, 239, 227, 0.5); }
+
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+  .card { transition: none; }
+}

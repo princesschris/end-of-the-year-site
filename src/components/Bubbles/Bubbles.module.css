@@ -1,0 +1,52 @@
+.root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.item {
+  position: absolute;
+  bottom: -6vh;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  color: #f1dca4;
+  opacity: var(--o);
+  animation: rise var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.bubble {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 246, 220, 0.95), rgba(214, 180, 119, 0.38) 60%, rgba(214, 180, 119, 0.06));
+  box-shadow: 0 0 8px rgba(214, 180, 119, 0.45);
+}
+
+.star {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(var(--sway), -28vh, 0); }
+  50%  { transform: translate3d(calc(var(--sway) * -0.6), -58vh, 0); }
+  75%  { transform: translate3d(var(--sway), -86vh, 0); }
+  100% { transform: translate3d(0, -118vh, 0); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { display: none; }
+}
