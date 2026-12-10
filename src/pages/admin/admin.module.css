@@ -170,14 +170,86 @@
 .paperBody { font-size: 1.25rem; line-height: 1.75; white-space: pre-line; margin-bottom: 1rem; }
 .paperSig { margin-top: 1.75rem; font-size: 1.35rem; font-style: italic; }
 
-/* ---------- small screens ---------- */
+/* ---------- admin frame: phone layout ---------- */
+.navShort { display: none; }
+
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
-  .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.75rem; border-right: 0; border-bottom: 1px solid var(--line); }
-  .nav { display: flex; flex-wrap: wrap; }
-  .sideFoot { margin-top: 0; display: flex; flex-wrap: wrap; }
-  .navLink { width: auto; }
   .twoCol { grid-template-columns: 1fr; }
+
+  /* slim top bar */
+  .side {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 1rem 0.55rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { padding-inline: 0; }
+  .brandName { font-size: 1.25rem; }
+  .brandSub { display: none; }
+
+  .sideFoot { margin-top: 0; flex-direction: row; gap: 0.25rem; }
+  .sideFoot .navLink { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .sideFoot .navLabel { display: none; }
+
+  /* bottom tab bar */
+  .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    background: #fbf9f3;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 22px -14px rgba(0, 0, 0, 0.3);
+  }
+  .nav .navLink {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    width: auto;
+    min-height: 54px;
+    padding: 0.4rem 0.1rem;
+    font-size: 0.7rem;
+    text-align: center;
+    border-radius: 12px;
+  }
+  .nav .navLabel { display: none; }
+  .nav .navShort { display: inline; }
+  .nav .navBadge {
+    position: absolute;
+    top: 3px;
+    left: calc(50% + 6px);
+    margin: 0;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.68rem;
+  }
+
+  /* leave room for the tab bar */
+  .mainInner {
+    padding: 1.25rem 1rem calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    gap: 1.1rem;
+  }
+  .pageTitle { font-size: 1.7rem; }
+  .pageHead .btn { width: 100%; }
+  .card { padding: 1.1rem; border-radius: 12px; }
+
+  .iconBtn { width: 40px; height: 40px; }
+  .textBtn { min-height: 36px; }
 }
 /* ---------- nudge list ---------- */
 .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem; }

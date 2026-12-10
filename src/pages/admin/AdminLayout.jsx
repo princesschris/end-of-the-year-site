@@ -7,12 +7,13 @@ import AdminGate from './AdminGate';
 import { AdminDataProvider, useAdminData } from './AdminContext';
 import s from './admin.module.css';
 
+// "short" is the label used in the phone tab bar.
 const links = [
-  { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/admin/recipients', label: 'Recipients', icon: Users },
-  { to: '/admin/letters', label: 'Letter editor', icon: PenLine },
-  { to: '/admin/replies', label: 'Replies', icon: MessageCircle, badge: true },
-  { to: '/admin/nudges', label: 'Nudge list', icon: BellRing },
+  { to: '/admin', label: 'Overview', short: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/admin/recipients', label: 'Recipients', short: 'People', icon: Users },
+  { to: '/admin/letters', label: 'Letter editor', short: 'Letters', icon: PenLine },
+  { to: '/admin/replies', label: 'Replies', short: 'Replies', icon: MessageCircle, badge: true },
+  { to: '/admin/nudges', label: 'Nudge list', short: 'Nudges', icon: BellRing },
 ];
 
 function Frame() {
@@ -27,10 +28,12 @@ function Frame() {
         </div>
 
         <nav className={s.nav} aria-label="Admin">
-          {links.map(({ to, label, icon: Icon, end, badge }) => (
+          {links.map(({ to, label, short, icon: Icon, end, badge }) => (
             <NavLink key={to} to={to} end={end}
               className={({ isActive }) => `${s.navLink} ${isActive ? s.navActive : ''}`}>
-              <Icon size={17} /> {label}
+              <Icon size={18} />
+              <span className={s.navLabel}>{label}</span>
+              <span className={s.navShort}>{short}</span>
               {badge && unreadReplies > 0 && (
                 <span className={s.navBadge} aria-label={`${unreadReplies} new`}>{unreadReplies}</span>
               )}
@@ -39,11 +42,15 @@ function Frame() {
         </nav>
 
         <div className={s.sideFoot}>
-          <a className={s.navLink} href="/" target="_blank" rel="noreferrer">
-            <ExternalLink size={17} /> View recipient site
+          <a className={s.navLink} href="/" target="_blank" rel="noreferrer"
+            aria-label="View recipient site" title="View recipient site">
+            <ExternalLink size={18} />
+            <span className={s.navLabel}>View recipient site</span>
           </a>
-          <button className={s.navLink} onClick={() => supabase.auth.signOut()}>
-            <LogOut size={17} /> Sign out
+          <button className={s.navLink} onClick={() => supabase.auth.signOut()}
+            aria-label="Sign out" title="Sign out">
+            <LogOut size={18} />
+            <span className={s.navLabel}>Sign out</span>
           </button>
         </div>
       </aside>
