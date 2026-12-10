@@ -179,3 +179,72 @@
   .navLink { width: auto; }
   .twoCol { grid-template-columns: 1fr; }
 }
+/* ---------- nudge list ---------- */
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem; }
+.check { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; padding-bottom: 0.65rem; }
+.nudgeList { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.nudgeRow { display: grid; gap: 0.85rem; padding: 1.1rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.nudgeDone { opacity: 0.65; }
+.nudgeHead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+.msgPreview { white-space: pre-wrap; padding: 0.75rem 0.9rem; background: #f6f3ea; border-radius: 10px; font-size: 0.92rem; line-height: 1.55; }
+.chip_nudged { background: #e6e8f3; color: #3a4a8a; }
+.chip_waiting { background: #f4dedf; color: #8e3438; }
+/* ---------- replies ---------- */
+.navBadge {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.replyStats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; }
+.replyStat {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.9rem 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.replyStatEmoji { font-size: 1.6rem; line-height: 1; }
+.replyStatNum { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1; }
+
+.replyList { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.reply { display: grid; gap: 0.85rem; padding: 1.1rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.replyNew { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(29, 73, 53, 0.12); }
+.replyHead { display: flex; align-items: center; gap: 0.85rem; }
+.replyHead .chip { margin-left: auto; }
+.replyEmoji { flex: none; font-size: 2rem; line-height: 1; }
+.replyText {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background: #f6f3ea;
+  border-radius: 10px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  .select, .input, .textarea { font-size: 16px; }   /* stops iPhones zooming in on focus */
+  .btn { min-height: 44px; }
+  .tab { min-height: 40px; flex: 1; }
+  .tabs { width: 100%; }
+  .toolbar { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .toolbar > * { width: 100%; }
+  .reply { padding: 1rem; }
+  .replyHead { align-items: flex-start; }
+  .replyText { font-size: 1.05rem; }
+  .replyStats { grid-template-columns: repeat(2, 1fr); }
+}

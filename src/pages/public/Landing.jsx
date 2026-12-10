@@ -10,8 +10,23 @@ const rise = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
 };
 
+function countdownText() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const toChristmas = Math.round((new Date(2026, 11, 25) - today) / 86400000);
+  if (toChristmas > 1) return `${toChristmas} days until Christmas`;
+  if (toChristmas === 1) return 'Christmas is tomorrow';
+  if (toChristmas === 0) return 'Merry Christmas!';
+  const toNewYear = Math.round((new Date(2026, 11, 31) - today) / 86400000);
+  if (toNewYear > 1) return `${toNewYear} days until the new year`;
+  if (toNewYear === 1) return 'New Year\u2019s Eve is tomorrow';
+  if (toNewYear === 0) return 'Happy New Year\u2019s Eve!';
+  return '';
+}
+
 export default function Landing() {
   const reduce = useReducedMotion();
+  const countdown = countdownText();
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 16 });
@@ -34,6 +49,12 @@ export default function Landing() {
 
       <div className={styles.hero}>
         <motion.div className={styles.copy} variants={container} initial="hidden" animate="show">
+          {countdown && (
+            <motion.p variants={rise} className={styles.chip}>
+              {countdown}
+            </motion.p>
+          )}
+
           <motion.h1 variants={rise} className={styles.title}>
             A little Christmas magic, just for you.
           </motion.h1>

@@ -140,3 +140,28 @@
   .halo { animation: none; }
   .streak { display: none; }
 }
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: 0.75rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;
+  }
+  .back { min-height: 44px; }
+  .year { font-size: clamp(4.5rem, 26vw, 8rem); }
+  .title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+
+  .paper { padding: 3.75rem 1.25rem 3.25rem; }
+  .watermark { font-size: 3.6rem; top: 20px; }
+  .greeting { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
+  .para { font-size: 1.1rem; line-height: 1.8; }
+  .sig { font-size: 2rem; }
+  .seal { right: 18px; }
+  .toast { font-size: 1.9rem; }
+
+  .actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .actions > * { width: 100%; }
+}
+@media (max-width: 640px) {
+  .paperWrap { gap: 1rem; }
+}

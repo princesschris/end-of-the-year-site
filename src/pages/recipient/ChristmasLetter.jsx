@@ -6,6 +6,7 @@ import Falling from '../../components/Falling/Falling';
 import Burst from '../../components/Burst/Burst';
 import GoldButton from '../../components/GoldButton/GoldButton';
 import { ApiError, openLetter } from '../../lib/api';
+import ReplyBox from '../../components/ReplyBox/ReplyBox';
 import { clearSession, loadSession } from '../../lib/session';
 import { parseLetter } from '../../lib/letterContent';
 import styles from './ChristmasLetter.module.css';
@@ -20,9 +21,35 @@ function errorText(err) {
   return 'Something went wrong opening your letter. Tap the gift to try again.';
 }
 
+const PALETTES = [
+  ['#e24a52', '#e7c46a', '#58b383'], // classic
+  ['#bfe3ff', '#ffffff', '#8ec5ff'], // icy
+  ['#ff8fb8', '#ffd1e3', '#8fe3c8'], // candy
+  ['#ffa24a', '#ffd36b', '#ff6b5a'], // warm
+];
+
+// Tap the string of lights to change their colours.
 function Lights() {
+  const [p, setP] = useState(0);
+  const [a, b, c] = PALETTES[p];
+  const next = () => setP((n) => (n + 1) % PALETTES.length);
+
   return (
-    <div className={styles.lights} aria-hidden="true">
+    <div
+      className={styles.lights}
+      style={{ '--a': a, '--b': b, '--c': c }}
+      role="button"
+      tabIndex={0}
+      title="Tap the lights"
+      aria-label="Change the colour of the lights"
+      onClick={next}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          next();
+        }
+      }}
+    >
       {Array.from({ length: 14 }, (_, i) => (
         <span key={i} className={styles.light} style={{ '--i': i }} />
       ))}
@@ -43,6 +70,8 @@ export default function ChristmasLetter() {
   const [stage, setStage] = useState('closed'); // closed | shaking | opening | letter
   const [letter, setLetter] = useState(null);
   const [error, setError] = useState('');
+  const [taps, setTaps] = useState(0);
+  const [secret, setSecret] = useState(false);
 
   async function unwrap() {
     if (stage !== 'closed') return;
@@ -89,10 +118,20 @@ export default function ChristmasLetter() {
   function wrapAgain() {
     setLetter(null);
     setError('');
+    setTaps(0);
+    setSecret(false);
     setStage('closed');
   }
 
+  // The hidden message: tap the heart seal 5 times.
+  function tapSeal() {
+    const n = taps + 1;
+    setTaps(n);
+    if (n >= 5) setSecret(true);
+  }
+
   const name = session?.name ?? '';
+  const first = name.trim().split(/\s+/)[0];
   const paragraphs = letter ? letter.message.split(/\n{2,}/) : [];
 
   return (
@@ -133,6 +172,7 @@ export default function ChristmasLetter() {
                     <span className={styles.bow} />
                     <span className={styles.knot} />
                   </span>
+                  <span className={styles.tag}>For {first}</span>
                 </button>
                 {stage === 'opening' && !reduce && <Burst />}
               </div>
@@ -174,11 +214,38 @@ export default function ChristmasLetter() {
                   )}
                 </motion.div>
 
-                <span className={styles.seal} aria-hidden="true">
+                <motion.button
+                  type="button"
+                  className={styles.seal}
+                  style={{ rotate: 8 }}
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.85 }}
+                  onClick={tapSeal}
+                  aria-label="A little secret"
+                >
                   <Heart size={22} fill="currentColor" />
-                </span>
+                </motion.button>
               </motion.article>
 
+              <AnimatePresence>
+                {secret && (
+                  <motion.div
+                    key="secret"
+                    className={styles.secret}
+                    role="status"
+                    initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 160, damping: 14 }}
+                  >
+                    <span className={styles.secretTitle}>
+                      <Heart size={16} fill="currentColor" /> You found the secret!
+                    </span>
+                    <span className={styles.secretHand}>Merry Christmas, {first}.</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <ReplyBox type="christmas" tone="christmas" />
               <motion.div
                 className={styles.actions}
                 initial={reduce ? false : { opacity: 0 }}

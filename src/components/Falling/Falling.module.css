@@ -13,8 +13,18 @@
   width: var(--s);
   height: var(--s);
   opacity: var(--o);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
   animation: drop var(--d) linear var(--delay) infinite;
   will-change: transform;
+}
+
+/* a bigger invisible tap area so small shapes are easy to hit */
+.item::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 
 .item svg {
@@ -23,6 +33,18 @@
   height: 100%;
   animation: spin var(--d) linear var(--delay) infinite;
 }
+
+/* the pop ring */
+.item::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+}
+.pop svg { animation: popout 0.55s ease-out forwards; }
+.pop::after { animation: ring 0.55s ease-out forwards; }
 
 @keyframes drop {
   0%   { transform: translate3d(0, -12vh, 0); }
@@ -34,6 +56,17 @@
 
 @keyframes spin {
   to { transform: rotate(var(--spin)); }
+}
+
+@keyframes popout {
+  0%   { transform: scale(1); opacity: 1; }
+  35%  { transform: scale(1.9); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes ring {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(3); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

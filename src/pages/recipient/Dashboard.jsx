@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Gift, Loader2, Lock, LockOpen } from 'lucide-react';
+import Falling from '../../components/Falling/Falling';
 import GoldButton from '../../components/GoldButton/GoldButton';
 import { ApiError, getLetters } from '../../lib/api';
 import { clearSession, loadSession } from '../../lib/session';
@@ -175,6 +176,8 @@ export default function Dashboard() {
 
   return (
     <main className={styles.page}>
+      <Falling />
+
       <header className={styles.top}>
         <span className={styles.mark}>A Little Christmas</span>
         <GoldButton variant="ghost" onClick={lock}>

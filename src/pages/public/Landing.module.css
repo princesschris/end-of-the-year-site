@@ -52,3 +52,29 @@
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1.15fr 0.85fr; }
 }
+
+.chip {
+  justify-self: start;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 180, 119, 0.5);
+  background: rgba(214, 180, 119, 0.1);
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: 1.25rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;
+  }
+  .hero { gap: 1.25rem; align-items: start; padding-top: 0.75rem; }
+  .copy { gap: 1.1rem; }
+  .title { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+  .lede { font-size: 1rem; }
+  .actions { justify-items: stretch; }   /* full-width button */
+  .stage { padding-block: 0.5rem 1rem; }
+}

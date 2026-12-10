@@ -1,0 +1,104 @@
+.box {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 18px;
+  color: var(--cream);
+  border: 1px solid rgba(214, 180, 119, 0.32);
+  backdrop-filter: blur(8px);
+}
+.christmas { background: linear-gradient(180deg, rgba(16, 41, 31, 0.75), rgba(9, 26, 22, 0.82)); }
+.newyear { background: linear-gradient(180deg, rgba(48, 16, 32, 0.75), rgba(24, 8, 16, 0.82)); }
+
+.form { display: grid; gap: 1rem; }
+.heading { font-size: 1.6rem; line-height: 1.15; }
+.sub { color: rgba(245, 239, 227, 0.72); margin-top: -0.5rem; }
+
+.reactions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.reaction {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+  min-height: 68px;
+  padding: 0.5rem 0.25rem;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 180, 119, 0.3);
+  background: rgba(245, 239, 227, 0.05);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s, border-color 0.2s;
+}
+@media (hover: hover) {
+  .reaction:hover:not(:disabled) { background: rgba(214, 180, 119, 0.14); }
+}
+.reaction:active:not(:disabled) { transform: scale(0.94); }
+.reaction:disabled { opacity: 0.6; cursor: progress; }
+
+/* the chosen reaction stays highlighted, even while hovered */
+.reaction.picked,
+.reaction.picked:hover:not(:disabled) {
+  background: rgba(214, 180, 119, 0.24);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(214, 180, 119, 0.25);
+  transform: translateY(-2px);
+}
+
+.emoji { font-size: 1.7rem; line-height: 1; }
+.rlabel { font-size: 0.78rem; color: rgba(245, 239, 227, 0.85); }
+
+.field { display: grid; gap: 0.4rem; }
+.label { font-size: 0.875rem; color: rgba(245, 239, 227, 0.75); }
+.textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  font: 400 1rem/1.5 var(--font-body);   /* 16px keeps iPhones from zooming in */
+  color: var(--cream);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(214, 180, 119, 0.3);
+  border-radius: 12px;
+  resize: vertical;
+  min-height: 6.5rem;
+  scroll-margin-block: 1.5rem;           /* stays clear of the keyboard when focused */
+}
+.textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(214, 180, 119, 0.16); }
+.textarea:disabled { opacity: 0.7; }
+.count { justify-self: end; font-size: 0.78rem; color: rgba(245, 239, 227, 0.55); }
+
+.error { min-height: 1.25rem; font-size: 0.9rem; color: #f0b4b6; }
+.send { justify-self: start; }
+
+.sent { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
+.bigEmoji { font-size: 2.6rem; line-height: 1; }
+.thanks { font-family: var(--font-hand); font-size: 1.9rem; line-height: 1.1; color: var(--gold); }
+.quote { max-width: 32rem; color: rgba(245, 239, 227, 0.85); white-space: pre-wrap; overflow-wrap: anywhere; font-style: italic; }
+
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  .box {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+    backdrop-filter: none;               /* blur is costly on cheaper phones */
+  }
+  .christmas { background: linear-gradient(180deg, rgba(16, 41, 31, 0.94), rgba(9, 26, 22, 0.96)); }
+  .newyear { background: linear-gradient(180deg, rgba(48, 16, 32, 0.94), rgba(24, 8, 16, 0.96)); }
+
+  .heading { font-size: 1.4rem; }
+  .sub { font-size: 0.95rem; }
+
+  .reactions { gap: 0.4rem; }
+  .reaction { min-height: 72px; }
+  .emoji { font-size: 1.9rem; }
+  .rlabel { font-size: 0.8rem; }
+
+  .send, .send > *, .editBtn, .editBtn > * { justify-self: stretch; width: 100%; }
+  .thanks { font-size: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+  .reaction.picked, .reaction.picked:hover:not(:disabled) { transform: none; }
+}

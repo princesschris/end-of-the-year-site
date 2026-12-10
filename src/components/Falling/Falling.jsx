@@ -27,7 +27,7 @@ export default function Falling({ count = 26 }) {
         shape: KEYS[Math.floor(Math.random() * KEYS.length)],
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
         x: `${rand(0, 100)}%`,
-        size: `${rand(12, 26).toFixed(0)}px`,
+        size: `${rand(14, 28).toFixed(0)}px`,
         d: `${rand(11, 22).toFixed(1)}s`,
         delay: `${(-rand(0, 22)).toFixed(1)}s`,
         sway: `${rand(20, 70).toFixed(0)}px`,
@@ -37,12 +37,25 @@ export default function Falling({ count = 26 }) {
     [total],
   );
 
+  // Tapping a shape makes it pop, then it returns to its fall.
+  function pop(e) {
+    const el = e.currentTarget;
+    if (el.dataset.popping) return;
+    el.dataset.popping = '1';
+    el.classList.add(styles.pop);
+    window.setTimeout(() => {
+      el.classList.remove(styles.pop);
+      delete el.dataset.popping;
+    }, 700);
+  }
+
   return (
     <div className={styles.root} aria-hidden="true">
       {items.map((it, i) => (
         <span
           key={i}
           className={styles.item}
+          onPointerDown={pop}
           style={{
             '--x': it.x, '--s': it.size, '--d': it.d, '--delay': it.delay,
             '--sway': it.sway, '--spin': it.spin, '--o': it.o, color: it.color,

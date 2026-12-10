@@ -1,5 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { ExternalLink, LayoutDashboard, Loader2, LogOut, PenLine, Users } from 'lucide-react';
+import {
+  BellRing, ExternalLink, LayoutDashboard, Loader2, LogOut, MessageCircle, PenLine, Users,
+} from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import AdminGate from './AdminGate';
 import { AdminDataProvider, useAdminData } from './AdminContext';
@@ -9,10 +11,12 @@ const links = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/admin/recipients', label: 'Recipients', icon: Users },
   { to: '/admin/letters', label: 'Letter editor', icon: PenLine },
+  { to: '/admin/replies', label: 'Replies', icon: MessageCircle, badge: true },
+  { to: '/admin/nudges', label: 'Nudge list', icon: BellRing },
 ];
 
 function Frame() {
-  const { status, refresh } = useAdminData();
+  const { status, refresh, unreadReplies } = useAdminData();
 
   return (
     <div className={`${s.scope} ${s.shell}`}>
@@ -23,10 +27,13 @@ function Frame() {
         </div>
 
         <nav className={s.nav} aria-label="Admin">
-          {links.map(({ to, label, icon: Icon, end }) => (
+          {links.map(({ to, label, icon: Icon, end, badge }) => (
             <NavLink key={to} to={to} end={end}
               className={({ isActive }) => `${s.navLink} ${isActive ? s.navActive : ''}`}>
               <Icon size={17} /> {label}
+              {badge && unreadReplies > 0 && (
+                <span className={s.navBadge} aria-label={`${unreadReplies} new`}>{unreadReplies}</span>
+              )}
             </NavLink>
           ))}
         </nav>

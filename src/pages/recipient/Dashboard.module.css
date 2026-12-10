@@ -130,3 +130,55 @@
   .spin { animation: none; }
   .card { transition: none; }
 }
+.top, .main { position: relative; z-index: 1; }
+
+@media (hover: none) {
+  .card:hover { transform: none; }       /* no "stuck" hover after a tap */
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: 1rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;
+  }
+  .top { flex-wrap: wrap; gap: 0.5rem; }
+  .mark { font-size: 1.05rem; }
+  .main { gap: 1.5rem; padding-block: 1rem; align-content: start; }
+  .title { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+  .lede { font-size: 1rem; }
+
+  .card { padding: 1.25rem; border-radius: 18px; }
+  .cardTitle { font-size: 1.6rem; }
+  .countdown { gap: 0.4rem; }
+  .unit { padding: 0.6rem 0.15rem; }
+  .num { font-size: 1.6rem; }
+  .unitLabel { font-size: 0.6rem; letter-spacing: 0.04em; }
+}
+
+@media (max-width: 360px) {
+  .num { font-size: 1.4rem; }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: 0.75rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;                    /* the taped corners stick out slightly */
+  }
+  .back { min-height: 44px; }
+  .title { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+  .holder { margin-block: 1.5rem 0.25rem; }
+  .hint { font-size: 1.45rem; }
+
+  .paper { padding: 4.25rem 1.25rem 3.25rem; }
+  .tapeL { left: -10px; }
+  .tapeR { right: -10px; }
+  .greeting { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+  .para { font-size: 1.1rem; }
+  .sig { font-size: 2rem; }
+  .seal { right: 18px; width: 48px; height: 48px; }
+
+  .actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .actions > * { width: 100%; }
+}

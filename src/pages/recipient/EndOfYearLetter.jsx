@@ -9,6 +9,7 @@ import { ApiError, openLetter } from '../../lib/api';
 import { clearSession, loadSession } from '../../lib/session';
 import { parseLetter } from '../../lib/letterContent';
 import styles from './EndOfYearLetter.module.css';
+import ReplyBox from '../../components/ReplyBox/ReplyBox';
 
 const GOLD = ['#f7e6b8', '#d6b477', '#e7c46a', '#f5efe3', '#b8924f', '#c98a93'];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -195,7 +196,7 @@ export default function EndOfYearLetter() {
               >
                 Here&rsquo;s to 2027
               </motion.p>
-
+              <ReplyBox type="end_of_year" tone="newyear" />
               <motion.div
                 className={styles.actions}
                 initial={reduce ? false : { opacity: 0 }}

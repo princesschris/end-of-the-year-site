@@ -76,3 +76,17 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+@media (max-width: 480px) {
+  .page {
+    place-items: start center;           /* stays put when the keyboard opens */
+    padding: 5rem 1rem 2rem;
+  }
+  .back {
+    top: calc(1rem + env(safe-area-inset-top, 0px));
+    left: 1rem;
+    min-height: 44px;
+  }
+  .panel { padding: 2rem 1.25rem 1.75rem; }
+  .input { font-size: 1.05rem; letter-spacing: 0.12em; }  /* 16px+ stops iPhone zoom */
+}

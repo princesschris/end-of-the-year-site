@@ -39,7 +39,11 @@ h1, h2, h3 {
 }
 p { margin: 0; }
 a { color: inherit; }
-
+/* ---------- touch devices ---------- */
+button, a {
+  touch-action: manipulation;           /* no double-tap zoom delay */
+  -webkit-tap-highlight-color: transparent;
+}
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 ::selection { background: rgba(214, 180, 119, 0.35); }
 

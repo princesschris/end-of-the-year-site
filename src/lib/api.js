@@ -38,3 +38,10 @@ export const getLetters = (token) => call('get-letters', {}, token);
 
 // type is 'christmas' | 'end_of_year' -> { type, content, first_opened_at }
 export const openLetter = (token, type) => call('open-letter', { type }, token);
+
+// -> { reply: { reaction, message, updated_at } | null }
+export const getReply = (token, type) => call('send-reply', { action: 'get', type }, token);
+
+// reaction: 'heart' | 'hug' | 'laugh' | 'tears' | '' ; message: up to 600 characters
+export const sendReply = (token, type, reaction, message) =>
+  call('send-reply', { action: 'save', type, reaction, message }, token);
