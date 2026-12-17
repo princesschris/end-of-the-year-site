@@ -320,3 +320,36 @@
   .replyText { font-size: 1.05rem; }
   .replyStats { grid-template-columns: repeat(2, 1fr); }
 }
+/* ---------- invitations ---------- */
+.btnSm { padding: 0.4rem 0.7rem; font-size: 0.82rem; }
+.inviteActions { display: inline-flex; align-items: center; gap: 0.4rem; }
+.inviteBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: #eef3ec;
+  border-radius: 10px;
+}
+a.iconBtn { text-decoration: none; }
+.iconBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.details { display: block; }
+.summary { cursor: pointer; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+.details[open] > .summary { margin-bottom: 1rem; }
+.detailsBody { display: grid; gap: 1rem; }
+.invitePreview {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f6f3ea;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 700px) {
+  .btnSm { min-height: 40px; }
+}

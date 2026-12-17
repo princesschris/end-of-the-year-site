@@ -1,0 +1,13 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  font-size: 0.8rem;
+  color: rgba(245, 239, 227, 0.5);
+}
+.note { max-width: 28rem; }
+.floating { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 0; }

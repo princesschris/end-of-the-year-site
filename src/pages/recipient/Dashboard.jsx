@@ -8,6 +8,7 @@ import { ApiError, getLetters } from '../../lib/api';
 import { clearSession, loadSession } from '../../lib/session';
 import { formatLongDate, splitDuration } from '../../lib/time';
 import styles from './Dashboard.module.css';
+import SiteFooter from '../../components/SiteFooter/SiteFooter';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -225,6 +226,7 @@ export default function Dashboard() {
 
         <p className={styles.foot}>Times are shown in {timezone}.</p>
       </div>
+      <SiteFooter/>
     </main>
   );
 }

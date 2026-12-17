@@ -3,6 +3,7 @@ import { KeyRound } from 'lucide-react';
 import GiftCard from '../../components/GiftCard/GiftCard';
 import GoldButton from '../../components/GoldButton/GoldButton';
 import styles from './Landing.module.css';
+import SiteFooter from '../../components/SiteFooter/SiteFooter';
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.14, delayChildren: 0.15 } } };
 const rise = {
@@ -81,6 +82,7 @@ export default function Landing() {
           </motion.div>
         </motion.div>
       </div>
+          <SiteFooter />
     </main>
   );
 }

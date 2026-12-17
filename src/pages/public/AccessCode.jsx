@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Loader2, LockKeyhole } from 'lucide-react';
 import GoldButton from '../../components/GoldButton/GoldButton';
 import { ApiError, verifyCode } from '../../lib/api';
 import { saveSession } from '../../lib/session';
+import SiteFooter from '../../components/SiteFooter/SiteFooter';
 import styles from './AccessCode.module.css';
 
 // status: 'idle' | 'checking' | 'success' | 'error'
@@ -133,6 +134,7 @@ export default function AccessCode() {
           </>
         )}
       </motion.section>
+          <SiteFooter floating note="Your code opens only your own letters. Replies are seen only by me." />
     </main>
   );
 }

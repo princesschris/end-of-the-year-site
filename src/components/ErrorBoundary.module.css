@@ -1,0 +1,27 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: #f5efe3;
+  background:
+    radial-gradient(60% 50% at 20% 10%, rgba(29, 73, 53, 0.55), transparent 70%),
+    linear-gradient(165deg, #10291f, #091a16);
+}
+.card { display: grid; justify-items: center; gap: 0.9rem; max-width: 30rem; text-align: center; }
+.icon { font-size: 2.2rem; color: #d6b477; }
+.title { font-family: var(--font-display, Georgia, serif); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; }
+.text { color: rgba(245, 239, 227, 0.78); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.5rem; }
+.primary, .ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0.8rem 1.5rem; border-radius: 999px;
+  font: 600 0.95rem/1 var(--font-body, system-ui, sans-serif);
+  text-decoration: none; cursor: pointer;
+}
+.primary { border: 0; color: #10291f; background: linear-gradient(180deg, #f0d9a6, #d6b477); }
+.ghost { color: #f5efe3; border: 1px solid rgba(214, 180, 119, 0.5); background: rgba(245, 239, 227, 0.05); }
+
+@media (max-width: 480px) {
+  .actions { flex-direction: column; align-items: stretch; width: 100%; }
+}

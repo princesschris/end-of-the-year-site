@@ -1,9 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Copy, Loader2, Pencil, Trash2, Wand2 } from 'lucide-react';
 import { useAdminData } from './AdminContext';
+import InviteActions from './InviteActions';
 import { deleteRecipient, saveRecipient } from '../../lib/adminApi';
 import { browserTimezone, generateCode, timezoneOptions } from '../../lib/format';
+import {
+  DEFAULT_INVITE, buildInvite, cleanLink, defaultSiteLink, loadInviteTemplate, loadSiteLink,
+  normaliseCode, saveInviteTemplate, saveSiteLink,
+} from '../../lib/invite';
 import s from './admin.module.css';
 
 const blankForm = () => ({ id: null, name: '', code: '', timezone: browserTimezone() });
@@ -24,6 +29,13 @@ export default function Recipients() {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+  const [created, setCreated] = useState(null); // { name, code } of the recipient just created
+
+  const [template, setTemplate] = useState(loadInviteTemplate);
+  const [siteLink, setSiteLink] = useState(() => loadSiteLink() || defaultSiteLink());
+  useEffect(() => saveInviteTemplate(template), [template]);
+  useEffect(() => saveSiteLink(siteLink), [siteLink]);
+  const link = cleanLink(siteLink);
 
   const editing = Boolean(form.id);
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -31,6 +43,7 @@ export default function Recipients() {
   async function onSubmit(e) {
     e.preventDefault();
     setMsg(null);
+    setCreated(null);
     if (!form.name.trim()) return setMsg({ type: 'error', text: ERRORS.invalid_name });
     if (form.code.trim().length < 3) return setMsg({ type: 'error', text: ERRORS.invalid_code });
 
@@ -43,12 +56,14 @@ export default function Recipients() {
         timezone: form.timezone,
       });
       await refresh();
+      const code = normaliseCode(form.code);
       setMsg({
         type: 'ok',
         text: editing
           ? `Saved changes for ${form.name.trim()}.`
-          : `Created ${form.name.trim()}. Their code is ${form.code.trim().toUpperCase()}.`,
+          : `Created ${form.name.trim()}. Their code is ${code}.`,
       });
+      setCreated({ name: form.name.trim(), code });
       setForm(blankForm());
     } catch (err) {
       setMsg({ type: 'error', text: ERRORS[err.code] ?? ERRORS.unknown });
@@ -59,12 +74,13 @@ export default function Recipients() {
 
   function startEdit(r) {
     setMsg(null);
+    setCreated(null);
     setForm({ id: r.id, name: r.name, code: r.code, timezone: r.timezone });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   async function onDelete(r) {
-    if (!window.confirm(`Delete ${r.name}? Their letters and opening history will be removed too.`)) return;
+    if (!window.confirm(`Delete ${r.name}? Their letters, replies and opening history will be removed too.`)) return;
     try {
       await deleteRecipient(r.id);
       if (form.id === r.id) setForm(blankForm());
@@ -89,6 +105,45 @@ export default function Recipients() {
           <p className={s.pageSub}>Create recipients, assign unique access codes and set their timezones.</p>
         </div>
       </header>
+
+      <details className={`${s.card} ${s.details}`}>
+        <summary className={s.summary}>
+          Invitation message <span className={s.muted}>&middot; the text that &ldquo;Copy invite&rdquo; copies</span>
+        </summary>
+
+        <div className={s.detailsBody}>
+          <div className={s.field}>
+            <label className={s.label} htmlFor="i-link">Your site address</label>
+            <input id="i-link" className={s.input} value={siteLink} onChange={(e) => setSiteLink(e.target.value)}
+              placeholder="https://your-site.vercel.app" autoComplete="off" spellCheck={false} />
+            {!link && (
+              <span className={s.formError}>
+                Add your live site address. The invite buttons stay off until you do, so a link that only
+                works on your computer can never be sent.
+              </span>
+            )}
+          </div>
+
+          <div className={s.field}>
+            <label className={s.label} htmlFor="i-template">Message</label>
+            <textarea id="i-template" className={s.textarea} rows={8} value={template}
+              onChange={(e) => setTemplate(e.target.value)} />
+            <span className={s.muted}>
+              Placeholders: {'{name}'} (first name), {'{link}'} and {'{code}'}. Saved in this browser.{' '}
+              <button type="button" className={s.textBtn} onClick={() => setTemplate(DEFAULT_INVITE)}>
+                Reset to default
+              </button>
+            </span>
+          </div>
+
+          <div className={s.field}>
+            <span className={s.label}>Preview</span>
+            <p className={s.invitePreview}>
+              {buildInvite(template, { name: 'Clara Bennett', code: 'CLARA-2512' }, link || 'https://your-site.vercel.app')}
+            </p>
+          </div>
+        </div>
+      </details>
 
       <div className={s.twoCol}>
         <form className={s.card} onSubmit={onSubmit} noValidate>
@@ -125,6 +180,13 @@ export default function Recipients() {
           <p className={msg?.type === 'ok' ? s.formOk : s.formError} role={msg?.type === 'error' ? 'alert' : 'status'}>
             {msg?.text}
           </p>
+
+          {created && (
+            <div className={s.inviteBar}>
+              <span className={s.muted}>Ready to invite {created.name.split(/\s+/)[0]}?</span>
+              <InviteActions recipient={created} template={template} link={link} />
+            </div>
+          )}
 
           <div className={s.btnRow}>
             <button className={`${s.btn} ${s.btnPrimary}`} type="submit" disabled={saving}>
@@ -181,6 +243,7 @@ export default function Recipients() {
                       </td>
                       <td>
                         <div className={s.rowActions}>
+                          <InviteActions recipient={{ name: r.name, code: r.code }} template={template} link={link} />
                           <Link className={s.link} to={`/admin/letters?recipient=${r.id}`}>Edit letters</Link>
                           <button className={s.iconBtn} onClick={() => startEdit(r)} aria-label={`Edit ${r.name}`}>
                             <Pencil size={14} />

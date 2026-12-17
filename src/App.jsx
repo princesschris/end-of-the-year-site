@@ -1,9 +1,10 @@
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import AtmosphericBackground from './components/AtmosphericBackground/AtmosphericBackground';
 import RequireSession from './components/RequireSession';
+import TitleHost from './components/TitleHost';
 import Landing from './pages/public/Landing';
 import AccessCode from './pages/public/AccessCode';
-import NotBuilt from './pages/public/NotBuilt';
+import NotFound from './pages/public/NotFound';
 import Dashboard from './pages/recipient/Dashboard';
 import ChristmasLetter from './pages/recipient/ChristmasLetter';
 import EndOfYearLetter from './pages/recipient/EndOfYearLetter';
@@ -24,6 +25,7 @@ function BackgroundHost() {
 export default function App() {
   return (
     <>
+      <TitleHost />
       <BackgroundHost />
       <Routes>
         <Route path="/" element={<Landing />} />
@@ -59,9 +61,10 @@ export default function App() {
           <Route path="letters" element={<LetterEditor />} />
           <Route path="replies" element={<Replies />} />
           <Route path="nudges" element={<Nudges />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
 
-        <Route path="*" element={<NotBuilt title="Page not found" />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
