@@ -1,0 +1,25 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 180, 119, 0.45);
+  background: rgba(245, 239, 227, 0.06);
+  color: var(--cream);
+  font: 600 0.85rem/1 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn[aria-pressed='true'] { background: rgba(214, 180, 119, 0.2); border-color: var(--gold); }
+
+@media (hover: hover) {
+  .btn:hover { background: rgba(214, 180, 119, 0.16); }
+}
+
+/* on very narrow phones show only the speaker icon */
+@media (max-width: 380px) {
+  .btn { padding: 0.4rem 0.75rem; }
+  .btn span { display: none; }
+}

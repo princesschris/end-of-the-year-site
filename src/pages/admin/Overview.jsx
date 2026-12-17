@@ -74,7 +74,7 @@ export default function Overview() {
           </p>
         ) : (
           <div className={s.tableWrap}>
-            <table className={s.table}>
+            <table className={`${s.table} ${s.cards}`}>
               <thead>
                 <tr>
                   <th>Recipient</th>
@@ -87,14 +87,14 @@ export default function Overview() {
                 {recipients.map((r) => (
                   <tr key={r.id}>
                     <td className={s.nameCell}>{r.name}</td>
-                    <td>
+                    <td data-label="Code">
                       <div className={s.cellStack}>
                         <span className={s.mono}>{r.code}</span>
                         <span className={s.muted}>{r.timezone}</span>
                       </div>
                     </td>
-                    <td><LetterCell letter={r.christmas} tz={r.timezone} /></td>
-                    <td><LetterCell letter={r.end_of_year} tz={r.timezone} /></td>
+                    <td data-label="Christmas"><LetterCell letter={r.christmas} tz={r.timezone} /></td>
+                    <td data-label="End-of-year"><LetterCell letter={r.end_of_year} tz={r.timezone} /></td>
                   </tr>
                 ))}
               </tbody>

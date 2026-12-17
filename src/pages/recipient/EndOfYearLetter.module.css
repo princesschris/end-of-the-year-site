@@ -165,3 +165,4 @@
 @media (max-width: 640px) {
   .paperWrap { gap: 1rem; }
 }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

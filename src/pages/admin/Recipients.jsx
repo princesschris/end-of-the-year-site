@@ -212,7 +212,7 @@ export default function Recipients() {
             <p className={s.muted}>No recipients yet. Add the first one using the form.</p>
           ) : (
             <div className={s.tableWrap}>
-              <table className={s.table}>
+              <table className={`${s.table} ${s.cards}`}>
                 <thead>
                   <tr>
                     <th>Recipient</th>
@@ -226,7 +226,7 @@ export default function Recipients() {
                   {recipients.map((r) => (
                     <tr key={r.id}>
                       <td className={s.nameCell}>{r.name}</td>
-                      <td>
+                      <td data-label="Access code">
                         <span className={s.codeCell}>
                           <span className={s.mono}>{r.code}</span>
                           <button className={s.iconBtn} onClick={() => copyCode(r)} aria-label={`Copy code for ${r.name}`}>
@@ -234,8 +234,8 @@ export default function Recipients() {
                           </button>
                         </span>
                       </td>
-                      <td className={s.muted}>{r.timezone}</td>
-                      <td>
+                      <td data-label="Timezone" className={s.muted}>{r.timezone}</td>
+                      <td data-label="Letters">
                         <div className={s.cellStack}>
                           <span className={s.muted}>Christmas: {r.christmas?.has_content ? 'written' : 'not written'}</span>
                           <span className={s.muted}>End-of-year: {r.end_of_year?.has_content ? 'written' : 'not written'}</span>

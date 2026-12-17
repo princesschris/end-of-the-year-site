@@ -5,10 +5,13 @@ import { ArrowLeft, Heart } from 'lucide-react';
 import Falling from '../../components/Falling/Falling';
 import Burst from '../../components/Burst/Burst';
 import GoldButton from '../../components/GoldButton/GoldButton';
-import { ApiError, openLetter } from '../../lib/api';
 import ReplyBox from '../../components/ReplyBox/ReplyBox';
+import SoundToggle from '../../components/SoundToggle/SoundToggle';
+import { ApiError, openLetter } from '../../lib/api';
 import { clearSession, loadSession } from '../../lib/session';
 import { parseLetter } from '../../lib/letterContent';
+import { playChime, primeSound } from '../../lib/sound';
+import { needsMotionPermission, requestMotion, useShake } from '../../lib/useShake';
 import styles from './ChristmasLetter.module.css';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -72,6 +75,9 @@ export default function ChristmasLetter() {
   const [error, setError] = useState('');
   const [taps, setTaps] = useState(0);
   const [secret, setSecret] = useState(false);
+  const [needMotion, setNeedMotion] = useState(needsMotionPermission);
+
+  const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
   async function unwrap() {
     if (stage !== 'closed') return;
@@ -81,6 +87,7 @@ export default function ChristmasLetter() {
       return;
     }
 
+    primeSound();
     setError('');
     setStage('shaking');
     const request = openLetter(s.token, 'christmas');
@@ -110,9 +117,17 @@ export default function ChristmasLetter() {
     }
 
     setStage('opening');
+    playChime('christmas');
     await wait(reduce ? 0 : 1500);
     setLetter(parsed);
     setStage('letter');
+  }
+
+  // Shaking the phone opens the gift too.
+  useShake(unwrap, stage === 'closed');
+
+  async function enableShake() {
+    if (await requestMotion()) setNeedMotion(false);
   }
 
   function wrapAgain() {
@@ -127,12 +142,18 @@ export default function ChristmasLetter() {
   function tapSeal() {
     const n = taps + 1;
     setTaps(n);
-    if (n >= 5) setSecret(true);
+    if (n >= 5 && !secret) {
+      setSecret(true);
+      playChime('christmas');
+    }
   }
 
   const name = session?.name ?? '';
   const first = name.trim().split(/\s+/)[0];
   const paragraphs = letter ? letter.message.split(/\n{2,}/) : [];
+
+  let hint = 'Unwrapping…';
+  if (stage === 'closed') hint = touch ? 'Tap the gift, or give your phone a shake' : 'Tap the gift to unwrap it';
 
   return (
     <main className={styles.page}>
@@ -142,6 +163,7 @@ export default function ChristmasLetter() {
         <Link to="/dashboard" className={styles.back}>
           <ArrowLeft size={16} /> Back to my letters
         </Link>
+        <SoundToggle kind="christmas" />
       </header>
 
       <div className={styles.center}>
@@ -177,9 +199,14 @@ export default function ChristmasLetter() {
                 {stage === 'opening' && !reduce && <Burst />}
               </div>
 
-              <p className={styles.hint}>
-                {stage === 'closed' ? 'Tap the gift to unwrap it' : 'Unwrapping…'}
-              </p>
+              <p className={styles.hint}>{hint}</p>
+
+              {touch && needMotion && stage === 'closed' && (
+                <button type="button" className={styles.shakeBtn} onClick={enableShake}>
+                  Turn on shake to open
+                </button>
+              )}
+
               <p className={styles.error} role="alert">{error}</p>
             </motion.div>
           )}
@@ -245,7 +272,9 @@ export default function ChristmasLetter() {
                   </motion.div>
                 )}
               </AnimatePresence>
+
               <ReplyBox type="christmas" tone="christmas" />
+
               <motion.div
                 className={styles.actions}
                 initial={reduce ? false : { opacity: 0 }}

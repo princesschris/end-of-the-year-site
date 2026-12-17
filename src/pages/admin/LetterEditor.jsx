@@ -203,6 +203,12 @@ export default function LetterEditor() {
               {msg?.text}
               {!msg && dirty ? 'You have unsaved changes.' : ''}
             </p>
+                        <div className={s.mobileSave}>
+              <button className={`${s.btn} ${s.btnPrimary}`} onClick={onSave} disabled={loading || saving || !dirty}>
+                {saving ? <Loader2 size={16} className={s.spin} /> : <Save size={16} />}
+                {saving ? 'Saving…' : 'Save changes'}
+              </button>
+            </div>
           </>
         )}
       </section>

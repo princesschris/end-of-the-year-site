@@ -5,11 +5,13 @@ import { ArrowLeft, Sparkles } from 'lucide-react';
 import Bubbles from '../../components/Bubbles/Bubbles';
 import Burst from '../../components/Burst/Burst';
 import GoldButton from '../../components/GoldButton/GoldButton';
+import ReplyBox from '../../components/ReplyBox/ReplyBox';
+import SoundToggle from '../../components/SoundToggle/SoundToggle';
 import { ApiError, openLetter } from '../../lib/api';
 import { clearSession, loadSession } from '../../lib/session';
 import { parseLetter } from '../../lib/letterContent';
+import { playChime, primeSound } from '../../lib/sound';
 import styles from './EndOfYearLetter.module.css';
-import ReplyBox from '../../components/ReplyBox/ReplyBox';
 
 const GOLD = ['#f7e6b8', '#d6b477', '#e7c46a', '#f5efe3', '#b8924f', '#c98a93'];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -71,6 +73,7 @@ export default function EndOfYearLetter() {
       return;
     }
 
+    primeSound();
     setError('');
     setStage('opening');
     const request = openLetter(s.token, 'end_of_year');
@@ -101,6 +104,7 @@ export default function EndOfYearLetter() {
 
     setFx(true);
     setRolled(true);
+    playChime('newyear');
     await wait(reduce ? 0 : 2400);
     setLetter(parsed);
     setStage('letter');
@@ -126,6 +130,7 @@ export default function EndOfYearLetter() {
         <Link to="/dashboard" className={styles.back}>
           <ArrowLeft size={16} /> Back to my letters
         </Link>
+        <SoundToggle kind="newyear" />
       </header>
 
       <div className={styles.center}>
@@ -196,7 +201,9 @@ export default function EndOfYearLetter() {
               >
                 Here&rsquo;s to 2027
               </motion.p>
+
               <ReplyBox type="end_of_year" tone="newyear" />
+
               <motion.div
                 className={styles.actions}
                 initial={reduce ? false : { opacity: 0 }}
